@@ -75,3 +75,17 @@ h1,#sub,#to{color:#fbe9e7}
 .tray.letters button{color:#4e121c}
 .note{border-color:#9c3b49}
 .drawer>button{color:#fbe9e7}
+.tray{animation:none!important;user-select:none}
+.drawer>button{user-select:none}
+main{grid-template-columns:210px 370px 210px}
+#dFriends,#dTrinket{display:flex;align-items:center}
+#dFriends{justify-self:end;flex-direction:row}
+#dTrinket{justify-self:start;flex-direction:row-reverse}
+#dFriends>button,#dTrinket>button{writing-mode:vertical-rl;width:48px;flex:none;min-height:220px;padding:14px 8px;display:flex;align-items:center;justify-content:center;gap:10px}
+#dFriends>button::after,#dTrinket>button::after{width:8px;height:44px;margin:0;flex:none}
+#dFriends .tray,#dTrinket .tray{width:142px;margin:6px;padding:6px;gap:4px}
+#dFriends.open .tray,#dTrinket.open .tray{display:grid}
+body{background:#722f37 url(cat-doodles.jpg) repeat;background-size:500px auto}
+#dSweets>button,#dLetter>button{min-height:80px;font-size:24px}
+#dFriends>button,#dTrinket>button{width:64px;font-size:24px}
+.drawer>button{-webkit-touch-callout:none}
