@@ -44,3 +44,12 @@ nav{position:fixed;top:0;bottom:0;left:0;width:150px;padding:24px 14px;backgroun
 nav a{display:block;color:inherit;text-decoration:none;font-size:18px;padding:10px}
 main{max-width:none;width:1000px;margin:0;padding:16px 16px 40px 166px;display:grid;grid-template-columns:185px 420px 185px;grid-template-areas:'h h h' 's s s' '. sw .' 'fr dk tr' '. le .' '. nk .' '. to .' '. cr .';justify-content:center;align-content:start}
 h1{grid-area:h;margin:0}
+#sub{grid-area:s;color:#352006;text-align:center}
+#top,#drawers{display:contents}
+#desk{grid-area:dk;min-height:240px;margin:0;display:flex;align-items:center}
+#dSweets{grid-area:sw;display:flex;flex-direction:column-reverse}
+#dLetter{grid-area:le}
+#dFriends{grid-area:fr;align-self:center}
+#dTrinket{grid-area:tr;align-self:center;display:block}
+#dFriends,#dTrinket{margin:0}
+#dSweets,#dLetter{margin:0 40px}
