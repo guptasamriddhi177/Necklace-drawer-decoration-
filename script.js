@@ -16,3 +16,35 @@ function draw(){
                     if(document.activeElement!==$("to"))$("to").value=card.to||"";
                       say(charms.length?`${charms.length} of 10 memories. Tap one to read it.`:"Open a drawer and hang your first memory.");
                       }
+function open(icon,body,acts){$("big").replaceChildren(face(icon));$("body").replaceChildren(body);$("acts").replaceChildren(...acts);$("box").showModal()}
+const close=()=>$("box").close();
+function read(c){const p=document.createElement("p");p.style.whiteSpace="pre-line";p.textContent=[c.msg||"A letter on your necklace.",c.memory&&"Favourite memory: "+c.memory,"From: "+(c.from||"Anonymous")].filter(Boolean).join("\n\n");
+  open(c.icon,p,[btn("Close",close),...(edit?[btn("Take it off",()=>{open(c.icon,document.createTextNode("Remove this memory for good?"),[btn("Keep it",close),btn("Remove",()=>{close();remove(c)})])})]:[])])}
+  async function remove(c){
+    try{if(db)await db.doc("charms/"+c.id).delete();charms=charms.filter(x=>x.id!==c.id);if(!db)local();draw()}
+      catch(e){say("Couldn’t remove it. Only the maker can change this necklace.")}
+      }
+      function pick(icon){
+          if(!edit)return say("Tap a piece on the chain to read it.");
+            if(charms.length>=10)return say("The chain is full. Take one off first.");
+              const t=document.createElement("textarea");t.rows=4;t.maxLength=240;t.placeholder="Your message";t.setAttribute("aria-label","Your message");
+                const n=document.createElement("input");n.maxLength=30;n.placeholder="Your name (blank = anonymous)";n.setAttribute("aria-label","Your name");
+                  const f=document.createElement("textarea");f.rows=3;f.maxLength=240;f.placeholder="Favourite memory";f.setAttribute("aria-label","Favourite memory");
+                    const w=document.createElement("div");w.style.cssText="display:grid;gap:8px";w.append(n,t,f);
+                      open(icon,w,[btn("Put back",close),btn("Hang it",async()=>{
+                          if(!t.value.trim()&&!/^[A-Z]$/.test(icon))return t.focus();
+                              const c={id:"c"+Date.now(),icon,msg:t.value.trim(),from:n.value.trim(),memory:f.value.trim()};close();
+                                  try{if(db)await db.doc("charms/"+c.id).set(c);if(!charms.some(x=>x.id===c.id))charms.push(c);if(!db)local();draw()}
+                                      catch(e){say("Couldn’t hang it. Only the maker can change this necklace.")}
+                                        })]);
+                                      }
+function drag(d,h,tray,name){
+    const k=name.split(" ")[0],[x,y]={Sweets:[0,-1],Letter:[0,1],Friends:[-1,0],Trinket:[1,0]}[k];
+      let start=null,from=0,p=0;
+        const show=v=>{p=v;d.classList.toggle("open",v>0);const c=(1-v)*100+"%";tray.style.clipPath=v===1?"none":{Sweets:`inset(${c} 0 0 0)`,Letter:`inset(0 0 ${c} 0)`,Friends:`inset(0 0 0 ${c})`,Trinket:`inset(0 ${c} 0 0)`}[k];h.setAttribute("aria-expanded",v>0)};
+          h.style.touchAction="none";h.style.cursor="grab";h.setAttribute("aria-expanded","false");
+            h.onpointerdown=e=>{start=[e.clientX,e.clientY+scrollY];from=p;h.setPointerCapture(e.pointerId)};
+              h.onpointermove=e=>{if(start){const v=Math.min(1,Math.hypot(e.clientX-start[0],e.clientY+scrollY-start[1])/90);show(from>.5?1-v:v)}};
+                h.onpointerup=h.onpointercancel=()=>{if(start){start=null;show(p>.3&&from<.5||p>.7?1:0)}};
+                  h.onclick=e=>{if(e.detail===0)show(p?0:1)};
+                  }
