@@ -1,0 +1,20 @@
+{
+      "card": { "to": "Samriddhi" },
+        "charms": [
+            {
+                  "id": "c1",
+                        "icon": "heart",
+                              "msg": "Write your message here",
+                                    "from": "Your name",
+                                          "memory": "Write a favourite memory here"
+                                              },
+                                                  {
+                                                        "id": "c2",
+                                                              "icon": "S",
+                                                                    "msg": "",
+                                                                          "from": "",
+                                                                                "memory": ""
+                                                                                    }
+                                                                                      ]
+                                                                                      }
+                                                                                    
