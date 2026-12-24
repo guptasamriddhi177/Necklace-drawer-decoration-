@@ -1,0 +1,16 @@
+:root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.45 'Sorts Mill Goudy',serif;color:#fff1f3;background:#e98baa linear-gradient(125deg,#f4b6c9,#d96f95 30%,#f6bfd0 52%,#cf5f88 75%,#f0a7be)}
+main{max-width:420px;margin:auto;padding:16px}
+h1{font:600 2rem/1.1 "Pixelify Sans",serif;color:#5c0b22;text-align:center;margin:4px 0 12px}
+.velvet{background:radial-gradient(circle at 50% 30%,#8e1735,#560a1f);border:8px solid #6d0f28;border-radius:22px;box-shadow:0 12px 24px #5c0b2266,inset 0 0 30px #0006}
+svg{display:block;width:100%}
+p{margin:0;padding:0 12px 12px;text-align:center}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;background:#f8dfe5;color:#5c0b22;font-weight:700}
+:focus-visible{outline:3px solid #ffd978}
+.drawer{margin-top:10px;background:#6d0f28;border-radius:12px;box-shadow:0 5px 10px #5c0b2255}
+.drawer>button{width:100%;background:none;color:#fff1f3}
+.drawer>button::after{content:"";display:block;width:44px;height:8px;border-radius:8px;background:#e8c36a;margin:6px auto 0}
+.tray{display:none;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px}
+.open .tray{display:grid}
