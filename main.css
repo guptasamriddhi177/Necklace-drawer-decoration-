@@ -62,3 +62,16 @@ h1{grid-area:h;margin:0}
 .velvet{grid-area:nk;margin-top:28px}
 #to{grid-area:to;margin-top:10px}
 main>p{grid-area:cr}
+*{font-family:"Pixelify Sans",monospace!important}
+body{background:#722f37;color:#fbe9e7}
+nav{background:#3b0d14;border-color:#e8c36a;color:#fbe9e7}
+h1,#sub,#to{color:#fbe9e7}
+#to{border-color:#fbe9e7}
+#to::placeholder{color:#f1c9cd}
+#desk,.drawer{border-color:#2b070d;background-color:#4e121c;box-shadow:0 8px 16px #0007}
+.velvet{border-color:#2b070d;background:#5a1420}
+.note,.tray,dialog{background:#fbe9e7;color:#4e121c}
+.tray button{background:#f0cfd2}
+.tray.letters button{color:#4e121c}
+.note{border-color:#9c3b49}
+.drawer>button{color:#fbe9e7}
