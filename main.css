@@ -53,3 +53,12 @@ h1{grid-area:h;margin:0}
 #dTrinket{grid-area:tr;align-self:center;display:block}
 #dFriends,#dTrinket{margin:0}
 #dSweets,#dLetter{margin:0 40px}
+#dFriends .tray,#dTrinket .tray{grid-template-columns:repeat(3,1fr)}
+#dFriends .tray{animation-name:left}
+#top #dTrinket .tray{animation-name:right}
+@keyframes left{from{clip-path:inset(0 0 0 100%);transform:translateX(30px)}to{clip-path:inset(0);transform:none}}
+@keyframes right{from{clip-path:inset(0 100% 0 0);transform:translateX(-30px)}to{clip-path:inset(0);transform:none}}
+.tray img{max-width:100%}
+.velvet{grid-area:nk;margin-top:28px}
+#to{grid-area:to;margin-top:10px}
+main>p{grid-area:cr}
