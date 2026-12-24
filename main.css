@@ -22,3 +22,11 @@ dialog::backdrop{background:#2a0310aa}
 textarea,input{width:100%;padding:8px;border:1px solid #a84a64;border-radius:8px;background:#fff;color:#3d0716}
 .row{display:flex;gap:8px;justify-content:center;margin-top:10px}
 g[role=button]{cursor:pointer}
+#to{background:none;border:0;border-bottom:1px dashed #5c0b22;border-radius:0;color:#5c0b22;text-align:center;margin-bottom:12px}
+body{background:#dcae68 repeating-linear-gradient(45deg,#fff2 0 1px,transparent 1px 4px)}
+h1,#to{color:#352006}
+#desk,.drawer{position:relative;border:6px solid #352006;background:#3f2a10 repeating-linear-gradient(90deg,#0003 0 2px,transparent 2px 46px,#fff1 46px 48px,transparent 48px 70px);box-shadow:0 8px 16px #35200677}
+#desk{z-index:1;padding:26px 0;margin:-3px -4px}
+.note{width:62%;margin:auto;padding:16px 12px;background:#fdf0c4;color:#352006;border-left:8px solid #996224;transform:rotate(-3deg);box-shadow:3px 5px 10px #0007;text-align:center}
+.drawer{margin:0 18px;border-radius:0}
+#top{margin-top:12px}
