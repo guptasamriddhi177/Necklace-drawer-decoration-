@@ -14,3 +14,11 @@ button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;background:#f
 .drawer>button::after{content:"";display:block;width:44px;height:8px;border-radius:8px;background:#e8c36a;margin:6px auto 0}
 .tray{display:none;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px}
 .open .tray{display:grid}
+.tray.letters{grid-template-columns:repeat(6,1fr)}
+.tray.letters button{font:600 1.5rem "Pixelify Sans",serif;color:#f0cd77}
+.tray button{background:#450617;font-size:1.9rem;padding:8px 0;box-shadow:inset 0 3px 8px #000a}
+dialog{width:min(92vw,360px);border:6px solid #6d0f28;border-radius:16px;background:#fff6f7;color:#3d0716;text-align:center}
+dialog::backdrop{background:#2a0310aa}
+textarea,input{width:100%;padding:8px;border:1px solid #a84a64;border-radius:8px;background:#fff;color:#3d0716}
+.row{display:flex;gap:8px;justify-content:center;margin-top:10px}
+g[role=button]{cursor:pointer}
