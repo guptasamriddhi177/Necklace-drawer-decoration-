@@ -30,3 +30,10 @@ h1,#to{color:#352006}
 .note{width:62%;margin:auto;padding:16px 12px;background:#fdf0c4;color:#352006;border-left:8px solid #996224;transform:rotate(-3deg);box-shadow:3px 5px 10px #0007;text-align:center}
 .drawer{margin:0 18px;border-radius:0}
 #top{margin-top:12px}
+#top .drawer{display:flex;flex-direction:column-reverse}
+.drawer>button{color:#f8dfb0}
+.tray{margin:8px;background:#fffdf7}
+.tray button{background:#f4e4c1}
+.tray.letters button{color:#352006}
+.open .tray{animation:down .35s ease-out}
+#top .open .tray{animation-name:up}
